@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Task</title>
+
+    <!-- Internal CSS with styles and animations -->
+    <style>
+        /* Background animation */
+     body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #6a11cb, #2575fc, #6a11cb, #43e97b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #333;
+}
+
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            max-width: 600px;
+            margin: 80px auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .task-details p {
+            margin: 10px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .task-details p strong {
+            color: #444;
+        }
+
+        a {
+            color: #007acc;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 12px;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #004e80;
+            text-decoration: underline;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .flashes li {
+            background-color: #ffe0e0;
+            color: #b10000;
+            padding: 10px;
+            border-left: 4px solid #ff4d4d;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .task-details {
+            animation: fadeIn 1.5s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <h2>Task Details</h2>
+
+    <div class="task-details">
+        <p><strong>Title:</strong> {{ task.title }}</p>
+        <p><strong>Description:</strong><br>{{ task.description }}</p>
+        <p><strong>Priority:</strong> {{ task.priority }}</p>
+        <p><strong>Status:</strong> {{ task.status }}</p>
+    </div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{{ url_for('edit_task', id=task.id) }}">Edit</a> |
+        <a href="{{ url_for('delete_task', id=task.id) }}">Delete</a> |
+        <a href="{{ url_for('tasks') }}">Back to Task List</a>
+    </div>
+</div>
+</body>
+</html>

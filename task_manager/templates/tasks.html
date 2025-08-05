@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Tasks</title>
+
+    <!-- Internal CSS and animations -->
+    <style>
+     body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #6a11cb, #2575fc, #6a11cb, #43e97b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #333;
+}
+
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            max-width: 800px;
+            margin: 60px auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        a {
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .flashes li {
+            background-color: #ffe0e0;
+            color: #b10000;
+            padding: 10px;
+            border-left: 4px solid #ff4d4d;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        form {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #2575fc;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1a5edb;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task {
+            background: #f9f9f9;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .task:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .task strong {
+            font-size: 16px;
+        }
+
+        .task a {
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .task br + a {
+            margin-left: 0;
+        }
+
+        li:last-child {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <h2>Welcome, {{ session.username }}</h2>
+
+        <div style="text-align: center; margin-bottom: 15px;">
+            <a href="{{ url_for('add_task') }}">Add Task</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <form method="GET" action="{{ url_for('tasks') }}">
+            <select name="priority">
+                <option value="">Filter by Priority</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+
+        <ul>
+        {% for task in tasks %}
+            <li class="task">
+                <strong>{{ task.title }}</strong> - {{ task.priority }} - {{ task.status }}<br>
+                {{ task.description }}<br>
+                <a href="{{ url_for('edit_task', id=task.id) }}">Edit</a> |
+                <a href="{{ url_for('delete_task', id=task.id) }}">Delete</a>
+            </li>
+        {% else %}
+            <li>No tasks found.</li>
+        {% endfor %}
+        </ul>
+
+    </div>
+</body>
+</html>
